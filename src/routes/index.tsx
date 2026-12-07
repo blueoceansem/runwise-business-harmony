@@ -29,10 +29,6 @@ import glowBg from "@/assets/shape.png.asset.json";
 import glowBg2 from "@/assets/shape1.png.asset.json";
 import logoColor from "@/assets/logo_run2bizrod.png.asset.json";
 import logoWhite from "@/assets/logo-run2b.png.asset.json";
-import mascGartner from "@/assets/m14.png.asset.json";
-import mascPink from "@/assets/m15.png.asset.json";
-import mascGlobe from "@/assets/m16.png.asset.json";
-import mascLab from "@/assets/m18.png.asset.json";
 
 const clientModules = import.meta.glob<{ url: string }>("../assets/clients/*.asset.json", {
   eager: true,
@@ -112,55 +108,40 @@ function Hero() {
       className="relative overflow-hidden bg-navy-deep bg-cover bg-center pb-28 pt-40 text-primary-foreground"
       style={{ backgroundImage: `url(${heroBg.url})` }}
     >
-      <div className="mx-auto grid max-w-7xl items-center gap-12 px-6 lg:grid-cols-[1.15fr_0.85fr]">
-        <div>
-          <Reveal>
-            <Eyebrow light>MyDesk · MyClient · MyEngage · MyTalents</Eyebrow>
-          </Reveal>
-          <Reveal delay={100}>
-            <h1 className="mt-6 text-4xl font-bold leading-tight tracking-tight md:text-5xl lg:text-[3.4rem]">
-              Dono de empresa em crescimento, cada área presa numa ferramenta diferente é{" "}
-              <span className="text-brand">venda, tempo e dinheiro vazando no caminho.</span>
-            </h1>
-          </Reveal>
-          <Reveal delay={200}>
-            <p className="mt-6 max-w-2xl text-lg text-primary-foreground/80">
-              Com MyDesk, MyClient, MyEngage e MyTalents, a Run2biz organiza chamados, vendas, WhatsApp e
-              gestão de pessoas com IA. Assine e comece a usar no mesmo dia, sem taxa de setup e sem
-              fidelidade.
-            </p>
-          </Reveal>
-          <Reveal delay={300} className="mt-9 flex flex-wrap items-center gap-6">
-            <CtaButton>Fale com um especialista!</CtaButton>
-          </Reveal>
-          <Reveal delay={400}>
-            <div className="mt-10 flex flex-wrap items-center gap-4 rounded-2xl border border-primary-foreground/15 bg-primary-foreground/5 p-4 backdrop-blur-md sm:inline-flex">
-              <div className="flex text-brand-glow">
-                {Array.from({ length: 5 }).map((_, i) => (
-                  <Star key={i} className="size-5 fill-current" />
-                ))}
-              </div>
-              <p className="text-sm text-primary-foreground/90">
-                Nota <strong>4.8/5</strong> no Gartner Peer Insights e <strong>18 certificações</strong>{" "}
-                PinkVERIFY.
-              </p>
-            </div>
-          </Reveal>
-        </div>
-        <Reveal delay={250} className="relative hidden lg:block">
-          <div className="absolute inset-10 rounded-full bg-brand/30 blur-3xl" />
-          <img
-            src={mascGartner.url}
-            alt="Mascote Run2biz com selo Gartner Peer Insights 4.8"
-            className="relative w-full animate-float rounded-[2rem] shadow-2xl"
-            fetchPriority="high"
-          />
-          <img
-            src={mascPink.url}
-            alt="Mascote Run2biz com selo PinkVERIFY 18 processos"
-            className="absolute -bottom-16 -left-16 w-52 rotate-[-6deg] rounded-3xl border-4 border-primary-foreground/80 shadow-2xl animate-float [animation-delay:1.5s]"
-          />
+      <div className="mx-auto max-w-7xl px-6">
+        <Reveal>
+          <Eyebrow light>MyDesk · MyClient · MyEngage · MyTalents</Eyebrow>
         </Reveal>
+        <Reveal delay={100}>
+          <h1 className="mt-6 max-w-5xl text-4xl font-bold leading-tight tracking-tight md:text-5xl lg:text-[3.4rem]">
+            Dono de empresa em crescimento, cada área presa numa ferramenta diferente é{" "}
+            <span className="text-brand">venda, tempo e dinheiro vazando no caminho.</span>
+          </h1>
+        </Reveal>
+        <Reveal delay={200}>
+          <p className="mt-6 max-w-2xl text-lg text-primary-foreground/80">
+            Com MyDesk, MyClient, MyEngage e MyTalents, a Run2biz organiza chamados, vendas, WhatsApp e
+            gestão de pessoas com IA. Assine e comece a usar no mesmo dia, sem taxa de setup e sem
+            fidelidade.
+          </p>
+        </Reveal>
+        <Reveal delay={300} className="mt-9 flex flex-wrap items-center gap-6">
+          <CtaButton>Fale com um especialista!</CtaButton>
+        </Reveal>
+        <Reveal delay={400}>
+          <div className="mt-10 flex flex-wrap items-center gap-4 rounded-2xl border border-primary-foreground/15 bg-primary-foreground/5 p-4 backdrop-blur-md sm:inline-flex">
+            <div className="flex text-brand-glow">
+              {Array.from({ length: 5 }).map((_, i) => (
+                <Star key={i} className="size-5 fill-current" />
+              ))}
+            </div>
+            <p className="text-sm text-primary-foreground/90">
+              Nota <strong>4.8/5</strong> no Gartner Peer Insights e <strong>18 certificações</strong>{" "}
+              PinkVERIFY.
+            </p>
+          </div>
+        </Reveal>
+
       </div>
     </section>
   );
@@ -250,10 +231,11 @@ function Pains() {
   );
 }
 
-const apps: (Item & { name: string; tag: string })[] = [
+const apps: (Item & { name: string; tag: string; href: string })[] = [
   {
     icon: Headset,
     name: "MyDesk",
+    href: "https://marketplace.4biz.one/produtos/mydesk",
     tag: "Service Desk com IA",
     title: "MyDesk · Service Desk com IA",
     text: "Centraliza os chamados de TI, RH, Financeiro e Facilities, automatiza o fluxo e sugere a resolução dentro do próprio ticket.",
@@ -261,6 +243,7 @@ const apps: (Item & { name: string; tag: string })[] = [
   {
     icon: TrendingUp,
     name: "MyClient",
+    href: "https://marketplace.4biz.one/produtos/flowcrm",
     tag: "CRM com IA",
     title: "MyClient · CRM com IA",
     text: "Funil visual em kanban, follow-up automático e IA que prioriza os leads mais quentes, com WhatsApp conversacional integrado.",
@@ -268,6 +251,7 @@ const apps: (Item & { name: string; tag: string })[] = [
   {
     icon: MessagesSquare,
     name: "MyEngage",
+    href: "https://marketplace.4biz.one/produtos/myengage",
     tag: "WhatsApp com IA",
     title: "MyEngage · WhatsApp com IA",
     text: "Atendimento e campanhas em uma plataforma, com funis conversacionais, disparo em massa e vendedor com IA pela API oficial do WhatsApp, sem programação.",
@@ -275,6 +259,7 @@ const apps: (Item & { name: string; tag: string })[] = [
   {
     icon: Users,
     name: "MyTalents",
+    href: "https://marketplace.4biz.one/produtos/hcm",
     tag: "Gestão de pessoas com IA",
     title: "MyTalents · Gestão de pessoas com IA",
     text: "Toda a jornada do colaborador em um fluxo só: recrutamento com IA, admissão, avaliação, escala e desligamento.",
@@ -287,30 +272,23 @@ function Solution() {
       <div className="pointer-events-none absolute -right-40 -top-40 size-[34rem] rounded-full border border-primary-foreground/10 animate-spin-slow" />
       <div className="pointer-events-none absolute -bottom-52 -left-32 size-[30rem] rounded-full bg-brand/20 blur-3xl" />
       <div className="relative mx-auto max-w-7xl px-6">
-        <div className="grid items-end gap-10 lg:grid-cols-[1fr_auto]">
-          <Reveal className="max-w-3xl">
-            <Eyebrow light>A solução</Eyebrow>
-            <h2 className="mt-5 text-3xl font-bold tracking-tight md:text-4xl">
-              Quatro apps com IA para cada área da sua empresa{" "}
-              <span className="text-brand">funcionar no ritmo do crescimento.</span>
-            </h2>
-            <p className="mt-4 text-lg text-primary-foreground/75">
-              Use um, dois ou os quatro, de acordo com o que a sua operação precisa agora.
-            </p>
-          </Reveal>
-          <Reveal delay={150} className="hidden lg:block">
-            <img
-              src={mascLab.url}
-              alt="Mascote Run2biz analisando o MyDesk"
-              loading="lazy"
-              className="w-64 animate-float rounded-3xl shadow-2xl"
-            />
-          </Reveal>
-        </div>
+        <Reveal className="max-w-3xl">
+          <Eyebrow light>A solução</Eyebrow>
+          <h2 className="mt-5 text-3xl font-bold tracking-tight md:text-4xl">
+            Quatro apps com IA para cada área da sua empresa{" "}
+            <span className="text-brand">funcionar no ritmo do crescimento.</span>
+          </h2>
+          <p className="mt-4 text-lg text-primary-foreground/75">
+            Use um, dois ou os quatro, de acordo com o que a sua operação precisa agora.
+          </p>
+        </Reveal>
         <div className="mt-14 grid gap-6 md:grid-cols-2">
           {apps.map((a, i) => (
             <Reveal key={a.name} delay={i * 120}>
-              <div className="group relative h-full overflow-hidden rounded-3xl border border-primary-foreground/10 bg-primary-foreground/5 p-8 backdrop-blur-md transition duration-300 hover:-translate-y-1 hover:border-brand/60 hover:bg-primary-foreground/10">
+              <a
+                href={a.href}
+                className="group relative block h-full overflow-hidden rounded-3xl border border-primary-foreground/10 bg-primary-foreground/5 p-8 backdrop-blur-md transition duration-300 hover:-translate-y-1 hover:border-brand/60 hover:bg-primary-foreground/10 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-glow"
+              >
                 <div className="absolute -right-10 -top-10 size-40 rounded-full bg-brand/0 blur-2xl transition group-hover:bg-brand/30" />
                 <div className="relative flex items-center gap-4">
                   <div className="flex size-14 shrink-0 items-center justify-center rounded-2xl bg-(image:--gradient-brand) shadow-(--shadow-brand)">
@@ -322,7 +300,7 @@ function Solution() {
                   </div>
                 </div>
                 <p className="relative mt-5 leading-relaxed text-primary-foreground/80">{a.text}</p>
-              </div>
+              </a>
             </Reveal>
           ))}
         </div>
@@ -363,43 +341,30 @@ function Benefits() {
       className="relative overflow-hidden bg-background bg-cover bg-center py-24"
       style={{ backgroundImage: `url(${glowBg2.url})` }}
     >
-      <div className="mx-auto grid max-w-7xl items-center gap-14 px-6 lg:grid-cols-2">
-        <Reveal className="relative">
-          <div className="absolute -inset-6 rounded-[2.5rem] bg-(image:--gradient-brand) opacity-20 blur-2xl" />
-          <img
-            src={mascGlobe.url}
-            alt="Mascote Run2biz com painel de dados"
-            loading="lazy"
-            className="relative w-full rounded-[2rem] shadow-(--shadow-soft)"
-          />
-          <div className="absolute -bottom-6 right-6 flex items-center gap-3 rounded-2xl bg-card p-4 shadow-(--shadow-soft) animate-float">
-            <div className="flex size-10 items-center justify-center rounded-xl bg-accent text-brand">
-              <Sparkles className="size-5" />
-            </div>
-            <p className="text-sm font-semibold text-navy">IA em cada área</p>
-          </div>
+      <div className="mx-auto max-w-7xl px-6">
+        <Reveal className="max-w-3xl">
+          <Eyebrow>Benefícios</Eyebrow>
+          <span className="ml-3 inline-flex items-center gap-2 text-sm font-semibold text-navy">
+            <Sparkles className="size-4 text-brand" aria-hidden="true" />
+            IA em cada área
+          </span>
+          <h2 className="mt-5 text-3xl font-bold tracking-tight text-navy md:text-4xl">
+            Menos ferramenta solta, <span className="text-brand">mais resultado em cada área.</span>
+          </h2>
+          <p className="mt-4 text-lg text-muted-foreground">
+            Cada app resolve uma frente da operação, com a mesma tecnologia usada por grandes empresas.
+          </p>
         </Reveal>
-        <div>
-          <Reveal>
-            <Eyebrow>Benefícios</Eyebrow>
-            <h2 className="mt-5 text-3xl font-bold tracking-tight text-navy md:text-4xl">
-              Menos ferramenta solta, <span className="text-brand">mais resultado em cada área.</span>
-            </h2>
-            <p className="mt-4 text-lg text-muted-foreground">
-              Cada app resolve uma frente da operação, com a mesma tecnologia usada por grandes empresas.
-            </p>
-          </Reveal>
-          <div className="mt-10 grid gap-5 sm:grid-cols-2">
-            {benefits.map((b, i) => (
-              <Reveal key={b.title} delay={i * 100}>
-                <div className="group h-full rounded-2xl border border-border bg-card p-6 transition hover:shadow-(--shadow-soft)">
-                  <b.icon className="size-8 text-sky icon-wiggle" />
-                  <h3 className="mt-4 font-semibold text-navy">{b.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{b.text}</p>
-                </div>
-              </Reveal>
-            ))}
-          </div>
+        <div className="mt-10 grid gap-5 sm:grid-cols-2">
+          {benefits.map((b, i) => (
+            <Reveal key={b.title} delay={i * 100}>
+              <div className="group h-full rounded-2xl border border-border bg-card p-6 transition hover:shadow-(--shadow-soft)">
+                <b.icon className="size-8 text-sky icon-wiggle" />
+                <h3 className="mt-4 font-semibold text-navy">{b.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{b.text}</p>
+              </div>
+            </Reveal>
+          ))}
         </div>
       </div>
     </section>
@@ -474,12 +439,6 @@ function LeadForm() {
           <p className="mt-4 text-lg text-primary-foreground/75">
             Conte como sua operação funciona e fale com um especialista da Run2biz.
           </p>
-          <img
-            src={mascPink.url}
-            alt="Mascote Run2biz"
-            loading="lazy"
-            className="mt-10 hidden w-72 animate-float rounded-3xl shadow-2xl lg:block"
-          />
         </Reveal>
         <Reveal delay={150}>
           <form
